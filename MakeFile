@@ -1,0 +1,19 @@
+flags=-O2 -Wall -std=c2x
+ldflags=
+tmp=../../code/birchutils/birchutils.o
+
+.PHONY: all clean
+
+all: clean webdev
+
+webdev: webdev.o tmp.o
+	cc $(flags) webdev.o tmp.o -o $@ -lws2_32 $(ldflags) $(tmp)
+
+webdev.o: webdev.c webdev.h
+	cc $(flags) -c webdev.c
+
+tmp.o: tmp.c webdev.h
+	cc $(flags) -c tmp.c
+
+clean:
+	rm -rf webdev *.o
